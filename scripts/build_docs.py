@@ -29,8 +29,15 @@ def release_ref():
         cwd=SRC, text=True,
     ).split():
         ver = ref.removeprefix("origin/release/")
-        if re.fullmatch(r"v\d+\.\d+\.\d+", ver):
-            found.append((ver, ref))
+        if not re.fullmatch(r"v\d+\.\d+\.\d+", ver):
+            continue
+        # The release is already tagged: the branch is stale, don't publish an -rc for it.
+        if subprocess.call(
+            ["git", "rev-parse", "-q", "--verify", f"refs/tags/{ver}"],
+            cwd=SRC, stdout=subprocess.DEVNULL,
+        ) == 0:
+            continue
+        found.append((ver, ref))
     found.sort(key=lambda item: tuple(map(int, item[0][1:].split("."))), reverse=True)
     if not found:
         return None
