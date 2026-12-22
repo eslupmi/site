@@ -310,6 +310,53 @@ a.headerlink, a.headerlink:hover { margin-left: .4em; color: #b0b8c0; text-decor
 .tabbed-set > input:nth-child(6):checked ~ .tabbed-content > .tabbed-block:nth-child(6) {
   display: block;
 }
+/* Enterprise features (edition="enterprise" in the Markdown): badge, tinted background, side bar. */
+:root { --ee: #2b8a3e; --ee-bg: #ebf7ee; }
+:root[data-theme="dark"] { --ee: #56c26a; --ee-bg: #1c2c21; }
+article .ee-block, article p[edition="enterprise"], article li[edition="enterprise"] {
+  background: var(--ee-bg);
+  border-left: 3px solid var(--ee);
+  border-radius: 0 4px 4px 0;
+}
+article .ee-block { margin: 0 0 1.2em; padding: 4px 16px 8px; }
+/* Block form: !!! enterprise "" (beats the dark theme's .admonition background). */
+:root article .admonition.enterprise {
+  background: var(--ee-bg);
+  border-left: 3px solid var(--ee);
+  border-radius: 0 4px 4px 0;
+  padding: 10px 16px 12px;
+}
+:root article .admonition.enterprise > * + * { margin-top: 10px; }
+:root article .admonition.enterprise::before {
+  content: "Enterprise";
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 0 8px;
+  border: 1px solid var(--ee);
+  border-radius: 10px;
+  color: var(--ee);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+}
+article .ee-block > :first-child { margin-top: 12px; }
+article p[edition="enterprise"] { padding: 8px 12px; }
+article li[edition="enterprise"] { padding: 2px 8px; margin: 2px 0; }
+article [edition="enterprise"]::before, article .ee-block > [edition="enterprise"]::after {
+  content: "Enterprise";
+  display: inline-block;
+  padding: 0 8px;
+  border: 1px solid var(--ee);
+  border-radius: 10px;
+  color: var(--ee);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  vertical-align: middle;
+}
+article [edition="enterprise"]::before { margin-right: 8px; }
+article :is(h1, h2, h3, h4, h5, h6)[edition="enterprise"]::before { content: none; }
+article .ee-block > [edition="enterprise"]::after { margin-left: 8px; }
 @media (max-width: 1100px) {
   .docs-layout, .docs-layout.no-toc { grid-template-columns: 220px minmax(0, 1fr); min-height: 0; grid-template-rows: none; }
   .docs-nav { height: auto; top: 71px; max-height: calc(100dvh - 126px); }

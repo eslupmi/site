@@ -6,6 +6,26 @@
   var versionsData;
   var searchData = {};
 
+  // Highlights content marked with edition="enterprise". A marked heading and its section, up
+  // to the next heading of the same or a higher level, are wrapped into one block.
+  function markEnterprise() {
+    var article = document.querySelector(".docs-main article");
+    if (!article || article.dataset.editionReady) return;
+    article.dataset.editionReady = "1";
+    article.querySelectorAll(':is(h1, h2, h3, h4, h5, h6)[edition="enterprise"]').forEach(function (h) {
+      var level = +h.tagName[1];
+      var block = document.createElement("div");
+      block.className = "ee-block";
+      h.before(block);
+      for (var n = h; n; ) {
+        var next = n.nextElementSibling;
+        block.appendChild(n);
+        if (!next || (/^H[1-6]$/.test(next.tagName) && +next.tagName[1] <= level)) break;
+        n = next;
+      }
+    });
+  }
+
   function initVersion() {
     function fill(data) {
       var sel = document.createElement("select");
@@ -256,6 +276,7 @@
     var page = document.querySelector(".docs-page");
     if (!page || page.dataset.docsReady) return;
     page.dataset.docsReady = "1";
+    markEnterprise();
     initVersion();
     initSearch();
     initNav();

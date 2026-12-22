@@ -167,7 +167,7 @@ def render(name, dest, chrome):
     texts = {rel: parsed[rel][1] for rel in pages}
     titles = {rel: title_of(texts[rel], str(parsed[rel][0].get("title") or Path(rel).stem)) for rel in pages}
     md = markdown.Markdown(extensions=[
-        "admonition", "pymdownx.details", "pymdownx.highlight", "pymdownx.superfences",
+        "admonition", "attr_list", "pymdownx.details", "pymdownx.highlight", "pymdownx.superfences",
         "pymdownx.tabbed", "tables", "toc",
     ], extension_configs={
         "toc": {"permalink": True, "toc_depth": "2-6"},
