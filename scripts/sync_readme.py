@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
 import html, os, pathlib, re, urllib.request
 
-readme = urllib.request.urlopen(os.environ["IMPULSE_README"]).read().decode()
-text = re.search(r"## Quick start\n+(.*)\Z", readme, re.S).group(1).strip()
+def fetch(var):
+    return urllib.request.urlopen(os.environ[var]).read().decode()
+
+text = re.search(r"## Quick start\n+(.*)\Z", fetch("IMPULSE_README"), re.S).group(1).strip()
+# Features come from master, so the site shows only released ones.
+features = re.search(r"## Features\n+(.*?)(?=\n## )", fetch("IMPULSE_FEATURES_README"), re.S).group(1)
 
 def md(s):
     s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
     s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
     s = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2" class="brand-color">\1</a>', s)
-    return s.replace("https://docs.impulse.bot", "/docs")
+    return s.replace("https://docs.impulse.bot", "/docs").replace("https://impulse.bot/docs", "/docs")
 
 lines, out, para, i = text.splitlines(), [], [], 0
 
@@ -43,8 +47,18 @@ while i < len(lines):
     i += 1
 flush()
 
-path = pathlib.Path("content/quick-start.md")
-src = path.read_text()
-start, end = "<!-- QUICKSTART -->", "<!-- /QUICKSTART -->"
-block = start + "\n" + "\n".join(out) + "\n" + end
-path.write_text(re.sub(re.escape(start) + r".*?" + re.escape(end), block, src, 1, re.S))
+def fill(file, marker, body):
+    path = pathlib.Path(file)
+    start, end = f"<!-- {marker} -->", f"<!-- /{marker} -->"
+    block = start + "\n" + body + "\n" + end
+    text, count = re.subn(re.escape(start) + r".*?" + re.escape(end), lambda _: block, path.read_text(), count=1, flags=re.S)
+    if not count:
+        raise SystemExit(f"{marker} markers not found in {file}")
+    path.write_text(text)
+
+items = [f"<p>{md(line[2:].strip())}</p>" for line in features.splitlines() if line.startswith("- ")]
+if not items:
+    raise SystemExit("No features found in README")
+
+fill("content/quick-start.md", "QUICKSTART", "\n".join(out))
+fill("content/_index.md", "FEATURES", "\n".join(items))
