@@ -32,8 +32,7 @@ jobs:
 
       - name: Sync features and quick start from impulse README
         env:
-          IMPULSE_README: https://raw.githubusercontent.com/eslupmi/impulse/develop/README.md
-          IMPULSE_FEATURES_README: https://raw.githubusercontent.com/eslupmi/impulse/master/README.md
+          IMPULSE_README: https://raw.githubusercontent.com/eslupmi/impulse/master/README.md
         run: uv run scripts/sync_readme.py
 
       - name: Build with Hugo

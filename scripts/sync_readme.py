@@ -1,12 +1,9 @@
 #!/usr/bin/env python3
 import html, os, pathlib, re, urllib.request
 
-def fetch(var):
-    return urllib.request.urlopen(os.environ[var]).read().decode()
-
-text = re.search(r"## Quick start\n+(.*)\Z", fetch("IMPULSE_README"), re.S).group(1).strip()
-# Features come from master, so the site shows only released ones.
-features = re.search(r"## Features\n+(.*?)(?=\n## )", fetch("IMPULSE_FEATURES_README"), re.S).group(1)
+readme = urllib.request.urlopen(os.environ["IMPULSE_README"]).read().decode()
+text = re.search(r"## Quick start\n+(.*)\Z", readme, re.S).group(1).strip()
+features = re.search(r"## Features\n+(.*?)(?=\n## )", readme, re.S).group(1)
 
 def md(s):
     s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
