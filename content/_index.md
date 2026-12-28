@@ -146,18 +146,3 @@ description: Open-source, self-hosted ChatOps incident management platform for S
     </div>
   </article>
 </div>
-
-<a id="ui"></a>
-<h2 class="features-title">UI</h2>
-
-<div class="feature-groups-grid">
-  <article class="feature-group feature-group-full feature-group-cards">
-    <div class="feature-group-body">
-      <p>Display only the <a href="/docs/stable/config_file/#uicolumns" class="brand-color">columns</a> you actually need</p>
-      <p><a href="/docs/stable/config_file/#uifilters" class="brand-color">Filter</a> incidents with Alertmanager-like filters</p>
-      <p>Sort incidents exactly the way you want with multi-column <a href="/docs/stable/config_file/#uisorting" class="brand-color">sorting</a></p>
-      <p>Highlight the information that matters to you with <a href="/docs/stable/config_file/#uicolors" class="brand-color">custom colors</a></p>
-      <p class="feature-group-card-wide">Set schedules without editing the config using <a href="/docs/stable/config_file/#ui-chains" class="brand-color">ui escalation chains</a><img src="/calendar.png" alt="ui escalation chains calendar"></p>
-    </div>
-  </article>
-</div>

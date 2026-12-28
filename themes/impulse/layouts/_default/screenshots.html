@@ -1,0 +1,36 @@
+{{/* An item of "shots" is a screenshot or a nested group with its own "shots" */}}
+{{ define "shots-toc" }}<ul>{{ range . }}<li><a href="#{{ .id | default .img }}">{{ .title }}</a>{{ with .shots }}{{ template "shots-toc" . }}{{ end }}</li>{{ end }}</ul>{{ end }}
+{{ define "shots-list" }}
+{{ $level := .level }}
+{{ range .items }}
+{{ $id := .id | default .img }}
+{{ printf "<h%d id=\"%s\"%s>" $level $id (cond (eq .ee true) " edition=\"enterprise\"" "") | safeHTML }}{{ .title }}<a class="headerlink" href="#{{ $id }}" title="Permanent link">&para;</a>{{ printf "</h%d>" $level | safeHTML }}
+{{ with .text }}<p>{{ . | markdownify }}</p>{{ end }}
+{{ if .shots }}{{ template "shots-list" (dict "items" .shots "level" (add $level 1)) }}{{ else }}
+{{ $s := . }}
+{{ $variants := slice "" }}{{ if .themes }}{{ $variants = slice "light" "dark" }}{{ end }}
+{{ range $variants }}
+{{ $src := printf "/screenshots/%s%s.webp" $s.img (cond (eq . "") "" (printf "-%s" .)) }}
+{{ $c := images.Config (printf "static%s" $src) }}
+<a class="shot-img{{ with . }} shot-{{ . }}{{ end }}" href="{{ $src }}" target="_blank" rel="noopener"><img src="{{ $src }}" width="{{ $c.Width }}" height="{{ $c.Height }}" loading="lazy" alt="{{ $s.title }}"></a>
+{{ end }}
+{{ end }}
+{{ end }}
+{{ end }}
+{{ define "main" }}
+{{/* Same markup, styles and script as the docs pages (scripts/build_docs.py, docs.css, versions.js) */}}
+<link rel="stylesheet" href="/css/screenshots.css">
+<div class="docs-page">
+<div class="docs-layout shots-layout">
+<button type="button" class="docs-nav-toggle" aria-label="Contents" aria-expanded="false"><svg class="docs-nav-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><svg class="docs-nav-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<nav class="docs-nav" aria-label="Contents">{{ range hugo.Data.screenshots }}<div class="nav-section nav-root"><div class="nav-section-title">{{ .title }}</div>{{ range .shots }}{{ if .shots }}<details class="nav-section" open><summary class="nav-section-title">{{ .title }}</summary>{{ range .shots }}<a href="#{{ .img }}">{{ .title }}</a>{{ end }}</details>{{ else }}<a href="#{{ .img }}">{{ .title }}</a>{{ end }}{{ end }}</div>{{ end }}</nav>
+<main class="docs-main"><article>
+<h1 id="screenshots">{{ .Title }}<a class="headerlink" href="#screenshots" title="Permanent link">&para;</a></h1>
+<p>The screenshots show demo data.</p>
+{{ template "shots-list" (dict "items" hugo.Data.screenshots "level" 2) }}
+</article></main>
+<div class="docs-side"><aside class="docs-toc"><div class="toc">{{ template "shots-toc" hugo.Data.screenshots }}</div></aside></div>
+</div>
+</div>
+<script src="/docs/stable/js/versions.js" defer></script>
+{{ end }}

@@ -1,0 +1,33 @@
+- id: chat
+  title: Incidents in chat
+  text: Shown in Mattermost. IMPulse also works with Slack, Telegram and Pachca.
+  shots:
+    - {img: chat-channel, title: Incident in a channel, text: "One [message per incident](/docs/stable/concepts/incident/) with its status, instances, labels, runbook link and action buttons. The message is updated in place."}
+    - {img: chat-chain, title: Escalation chain in the thread, text: "IMPulse notifies people [step by step](/docs/stable/config_file/#messengerchains): a user, the next user, a webhook, then a whole group."}
+    - {img: chat-take, title: Take an incident, text: "Take It [assigns the incident to you](/docs/stable/concepts/incident/) and stops the escalation. The thread keeps every update."}
+    - {img: chat-chatfreeze, title: Freeze an incident from chat, text: "Put a known problem [on hold](/docs/stable/concepts/freeze/) until tomorrow, next Monday or later."}
+    - {img: chat-inhibited, title: Inhibited incident, text: "While PostgresDown is firing, the less important ReplicaLag [is frozen](/docs/stable/concepts/inhibition/) and links to its parent."}
+    - {img: chat-chattask, title: Jira task from chat, text: "The pin button creates a [Jira task](/docs/stable/integrations/task_management/jira/), and the message gets a link to it."}
+    - {img: chat-resolved, title: Resolved incident, text: "When all alerts are [resolved](/docs/stable/concepts/incident/#lifecycle), the message turns green and the thread shows how long the problem lasted."}
+- id: ui
+  title: Web UI
+  shots:
+    - {img: table, themes: true, title: All incidents in one table, text: "The colour on the left is the [status](/docs/stable/concepts/ui/): firing, unknown, resolved or frozen. It is split into segments, one per alert."}
+    - {img: multi, themes: true, title: Incident details, text: "Click a row to see its [alerts, labels and annotations](/docs/stable/concepts/ui/#columns)."}
+    - {img: filters, themes: true, title: Filters, text: "[Alertmanager-like expressions](/docs/stable/concepts/ui/#filters), including regular expressions."}
+    - {img: hover, themes: true, title: Filter in one click, text: "Hover over a value to [show only incidents](/docs/stable/concepts/ui/#filters) with it or to hide them."}
+    - {img: sorting, themes: true, title: Sorting by several columns, text: "Here by service, then by severity in a [custom order](/docs/stable/concepts/ui/#sorting)."}
+    - {img: assign, themes: true, title: Assign an incident, text: "Choose a [responsible person](/docs/stable/concepts/ui/#columns) right in the table."}
+    - {img: freeze, themes: true, title: Freeze an incident, text: "The same [durations](/docs/stable/concepts/freeze/#incident-freeze) as in chat."}
+    - {img: alertfreeze, themes: true, title: Freeze a single alert, text: "[Freeze one noisy instance](/docs/stable/concepts/freeze/#alert-freeze), and the incident depends only on the remaining alerts."}
+    - {img: task, themes: true, title: Jira task in the UI, text: "A blue pin marks [incidents with a task](/docs/stable/integrations/task_management/jira/). The link is in the details."}
+    - {img: archive, themes: true, title: Archive, text: "Turn on the [archive](/docs/stable/concepts/ui/#footer) to see closed incidents next to the active ones."}
+    - id: planning
+      title: Schedules and maintenance
+      shots:
+        - {img: chains, themes: true, title: On-call schedule, text: "[Plan shifts](/docs/stable/config_file/#ui-chains) in a calendar without editing the config."}
+        - {img: shift, themes: true, title: Shift editor, text: "Each shift has its own [escalation steps](/docs/stable/config_file/#ui-chains) and can repeat daily, weekly or monthly."}
+        - {img: condition, themes: true, ee: true, title: Conditional escalation step, text: "Run a step only for incidents that [match a condition](/docs/stable/config_file/#stepif), for example only critical ones."}
+        - {img: maint, themes: true, title: Maintenance calendar, text: "[Planned work](/docs/stable/concepts/maintenance/) for the week at a glance."}
+        - {img: window, themes: true, title: Maintenance window, text: "Matchers define which [incidents are frozen](/docs/stable/concepts/maintenance/) during the work."}
+        - {img: notif, themes: true, title: Active maintenance, text: "Everyone sees what is going on and how much time is left. The window can be [ended early](/docs/stable/concepts/maintenance/#ending-a-period-early)."}
