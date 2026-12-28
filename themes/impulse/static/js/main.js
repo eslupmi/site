@@ -390,3 +390,70 @@ document.addEventListener("click", function (e) {
     document.documentElement.dataset.theme = theme;
     localStorage.setItem("theme", theme);
 }); 
+
+// Contents panel on phones: close it after a jump inside the same page.
+document.addEventListener('click', function (e) {
+    if (e.target.closest('.docs-nav.open a[href^="#"]')) document.querySelector('.docs-nav-toggle').click();
+});
+
+// Screenshots page: open an image in a dialog on the same page. Without JS or with Ctrl/Cmd
+// the link still opens the file in a new tab.
+(function () {
+    let view, items, at;
+    const icon = d => '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>';
+
+    function show(i) {
+        at = (i + items.length) % items.length;
+        const thumb = items[at].querySelector('img');
+        const img = view.querySelector('img');
+        img.src = items[at].href;
+        img.alt = thumb.alt;
+        img.width = thumb.getAttribute('width');
+        img.height = thumb.getAttribute('height');
+        view.querySelector('p').textContent = thumb.alt;
+    }
+
+    function create() {
+        view = document.createElement('dialog');
+        view.className = 'shot-view';
+        view.setAttribute('aria-label', 'Screenshot');
+        view.innerHTML = '<p></p><img src="data:," alt="">' +
+            '<button type="button" class="shot-close" aria-label="Close">' + icon('M6 6l12 12M18 6L6 18') + '</button>' +
+            '<button type="button" class="shot-prev" aria-label="Previous screenshot">' + icon('M15 5l-7 7 7 7') + '</button>' +
+            '<button type="button" class="shot-next" aria-label="Next screenshot">' + icon('M9 5l7 7-7 7') + '</button>';
+        view.addEventListener('click', function (e) {
+            if (e.target.closest('.shot-prev')) show(at - 1);
+            else if (e.target.closest('.shot-next')) show(at + 1);
+            else view.close();
+        });
+        view.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowLeft') show(at - 1);
+            else if (e.key === 'ArrowRight') show(at + 1);
+        });
+        view.addEventListener('close', function () {
+            document.documentElement.style.overflow = '';
+            document.documentElement.style.scrollbarGutter = '';
+            // Return to the last viewed screenshot.
+            const last = items[at];
+            if (!last.isConnected) return;
+            last.focus({ preventScroll: true });
+            const r = last.getBoundingClientRect();
+            if (r.bottom < 90 || r.top > innerHeight) last.scrollIntoView({ block: 'center' });
+        });
+        document.body.append(view);
+    }
+
+    document.addEventListener('click', function (e) {
+        const link = e.target.closest('.shot-img');
+        if (!link || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        if (!view) create();
+        items = [...document.querySelectorAll('.shot-img')].filter(a => a.offsetParent);
+        show(items.indexOf(link));
+        if (innerWidth > document.documentElement.clientWidth) document.documentElement.style.scrollbarGutter = 'stable';
+        document.documentElement.style.overflow = 'hidden';
+        view.showModal();
+    });
+
+    window.addEventListener('popstate', function () { if (view && view.open) view.close(); });
+})();

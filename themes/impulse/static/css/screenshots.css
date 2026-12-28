@@ -1,0 +1,26 @@
+/* The page uses docs.css. Here: the images and a layout without the docs navigation. */
+.shots-layout .docs-main { grid-column: 2; }
+.shots-layout .docs-side { grid-column: 3; }
+.shot-img { display: block; margin: 0 0 1em; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+.shot-img:hover { border-color: var(--accent); }
+.shot-img img { display: block; width: 100%; }
+:root:not([data-theme="dark"]) .shot-dark, :root[data-theme="dark"] .shot-light { display: none; }
+@media (min-width: 1101px) { .shots-layout .docs-nav { display: none; } }
+@media (max-width: 720px) { .shots-layout .docs-main { grid-column: 1; } }
+.shot-img { cursor: zoom-in; }
+.shot-view { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 12px 64px 16px; border: 0; box-sizing: border-box; background: rgba(0, 0, 0, .88); color: #fafafa; overflow: hidden; }
+.shot-view[open] { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.shot-view::backdrop { background: transparent; }
+.shot-view p { margin: 0; line-height: 40px; font-weight: 600; padding: 0 40px; text-align: center; }
+.shot-view img { flex: 0 1 auto; min-height: 0; max-width: 100%; object-fit: contain; border-radius: 4px; cursor: zoom-out; }
+.shot-view button { position: absolute; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid transparent; border-radius: 4px; background: #353535; color: #fafafa; cursor: pointer; }
+.shot-view button:hover { border-color: #fafafa; }
+.shot-view button:focus-visible { outline: 2px solid var(--accent); }
+.shot-view .shot-close { top: 12px; right: 12px; }
+.shot-view .shot-prev { left: 12px; top: calc(50% - 20px); }
+.shot-view .shot-next { right: 12px; top: calc(50% - 20px); }
+@media (max-width: 720px) {
+  .shot-view { padding: 12px 8px 72px; }
+  .shot-view[open] { justify-content: center; }
+  .shot-view .shot-prev, .shot-view .shot-next { top: auto; bottom: 16px; }
+}

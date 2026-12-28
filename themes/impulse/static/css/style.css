@@ -1165,3 +1165,13 @@ body > .container { width: 100%; margin: 0; padding: 0; }
     & a.brand-color,
     & .modal-body a { color: #5ec8f5; }
 }
+
+/* Five menu items fit in one line between the phone menu and the full width */
+@media (min-width: 769px) and (max-width: 1100px) {
+    .nav { gap: 10px; }
+    .nav-center { gap: 4px; }
+    .nav-link { padding: 4px 6px; white-space: nowrap; }
+}
+@media (min-width: 769px) and (max-width: 940px) {
+    .github-star-btn > span:not(.github-stars) { display: none; }
+}
